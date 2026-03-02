@@ -8,7 +8,7 @@ import Ionicons from "@expo/vector-icons/Ionicons";
 import MaterialIcons from "@expo/vector-icons/MaterialIcons";
 import MaterialCommunityIcons from "@expo/vector-icons/MaterialCommunityIcons";
 
-export default function profile() {
+export default function Settings() {
   const primary = useTailwindColor("primary");
   const accentOrange = useTailwindColor("accentOrange");
   const accentGreen = useTailwindColor("accentGreen");

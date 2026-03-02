@@ -4,8 +4,13 @@
  */
 
 import { Platform } from 'react-native';
+import { TailwindColors } from './tailwindColors';
 
-const tintColorLight = '#BB1624';
+const primary = TailwindColors.primary;
+const primaryMuted = TailwindColors['primary-muted'];
+const muted = TailwindColors.muted;
+
+const tintColorLight = primary;
 const tintColorDark = '#fff';
 
 export const Colors = {
@@ -14,7 +19,7 @@ export const Colors = {
     background: '#fff',
     tint: tintColorLight,
     icon: '#687076',
-    tabIconDefault: '#525252',
+    tabIconDefault: muted,
     tabIconSelected: tintColorLight,
   },
   dark: {

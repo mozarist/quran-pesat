@@ -1,11 +1,10 @@
 {
   "expo": {
-    "name": "Saraya",
-    "slug": "Saraya",
+    "name": "Quran-Pesat",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./assets/ui/saraya-logo.png",
-    "scheme": "saraya",
+    "icon": "./assets/ui/quran-pesat-logo.png",
+    "scheme": "quranpesat",
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
     "ios": {
@@ -31,12 +30,12 @@
       [
         "expo-splash-screen",
         {
-          "image": "./assets/ui/saraya-logo.png",
+          "image": "./assets/ui/quran-pesat-logo.png",
           "imageWidth": 200,
           "resizeMode": "contain",
-          "backgroundColor": "#BB1624",
+          "backgroundColor": "#FFFFFF",
           "dark": {
-            "backgroundColor": "#800800"
+            "backgroundColor": "#FFFFFF"
           }
         }
       ]

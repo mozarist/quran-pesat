@@ -3,15 +3,21 @@ import React from "react";
 
 import { HapticTab } from "@/components/haptic-tab";
 import { Colors } from "@/constants/theme";
-import Entypo from '@expo/vector-icons/Entypo';
-import Ionicons from "@expo/vector-icons/Ionicons";
-import MaterialIcons from "@expo/vector-icons/MaterialIcons";
 import { useColorScheme } from "@/hooks/use-color-scheme";
-import { Text, View } from "react-native";
-import FontAwesome6 from "@expo/vector-icons/FontAwesome6";
+import { useTailwindColor } from "@/hooks/use-tailwind-color";
+import {
+  BookOpen,
+  Home,
+  Newspaper,
+  Settings,
+  Sparkles,
+} from "lucide-react-native";
+import { View } from "react-native";
 
 export default function TabLayout() {
   const colorScheme = useColorScheme();
+  const primary = useTailwindColor("primary");
+  const primaryMuted = useTailwindColor("primary-muted");
 
   return (
     <Tabs
@@ -26,33 +32,33 @@ export default function TabLayout() {
       <Tabs.Screen
         name="index"
         options={{
-          title: "Home",
+          title: "Beranda",
           tabBarIcon: ({ color, focused }) => (
-            <Ionicons
-              name="home"
+            <Home
               size={24}
-              color={color}
+              color={focused ? primary : color}
+              fill={focused ? primaryMuted : "none"}
             />
           ),
         }}
       />
       <Tabs.Screen
-        name="activities"
+        name="quran"
         options={{
-          title: "Leaderboard",
+          title: "Al-Qur'an",
           tabBarIcon: ({ color, focused }) => (
-            <FontAwesome6
-              name="ranking-star"
+            <BookOpen
               size={24}
-              color={color}
+              color={focused ? primary : color}
+              fill={focused ? primaryMuted : "none"}
             />
           ),
         }}
       />
       <Tabs.Screen
-        name="pay"
+        name="ai_pesat"
         options={{
-          title: "Lesson",
+          title: "AI Pesat",
           tabBarIcon: () => (
             <View
               style={{
@@ -60,46 +66,46 @@ export default function TabLayout() {
                 height: 100,
                 alignItems: "center",
                 justifyContent: "center",
-                marginTop: -42,
+                marginTop: -34,
               }}
             >
               <View
                 className="bg-primary rounded-full border-4 border-primary-foreground"
                 style={{
-                  width: 72,
-                  height: 72,
+                  width: 60,
+                  height: 60,
                   alignItems: "center",
                   justifyContent: "center",
                 }}
               >
-                <Entypo name="book" size={36} color="white" />
+                <Sparkles size={30} color="white" />
               </View>
             </View>
           ),
         }}
       />
       <Tabs.Screen
-        name="wallet"
+        name="articles"
         options={{
-          title: "Rewards",
+          title: "Artikel",
           tabBarIcon: ({ color, focused }) => (
-            <FontAwesome6
-              name="medal"
+            <Newspaper
               size={24}
-              color={color}
+              color={focused ? primary : color}
+              fill={focused ? primaryMuted : "none"}
             />
           ),
         }}
       />
       <Tabs.Screen
-        name="profile"
+        name="settings"
         options={{
-          title: "Profile",
+          title: "Pengaturan",
           tabBarIcon: ({ color, focused }) => (
-            <FontAwesome6
-              name="user-tie"
+            <Settings
               size={24}
-              color={color}
+              color={focused ? primary : color}
+              fill={focused ? primaryMuted : "none"}
             />
           ),
         }}

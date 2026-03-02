@@ -6,7 +6,7 @@ import React from "react";
 import { Pressable, Text, TextInput, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
-export default function Wallet() {
+export default function Articles() {
   const primary = useTailwindColor("primary");
   const primaryForeground = useTailwindColor("primaryForeground");
   const accentBlue = useTailwindColor("accentBlue");
