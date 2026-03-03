@@ -54,7 +54,7 @@ export default function HomeScreen() {
   const [time, setTime] = useState(new Date());
 
   // Data for "Aminkan Doa Saudaramu" cards
-  const prayers = [
+  const initialPrayers = [
     {
       id: "p1",
       user: "Ahmad Fauzi",
@@ -92,6 +92,9 @@ export default function HomeScreen() {
       likes: 11,
     },
   ];
+
+  const [prayers, setPrayers] = useState(initialPrayers);
+  const [liked, setLiked] = useState({});
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -421,7 +424,7 @@ export default function HomeScreen() {
                 contentContainerStyle={{ paddingRight: 20 }}
               >
                 <View className="flex-row gap-4 w-full">
-                  {prayers.map((p) => (
+                  {prayers.map((p, idx) => (
                     <View className="max-w-72" key={p.id}>
                       <Card>
                         <View className="flex-row gap-2">
@@ -451,8 +454,23 @@ export default function HomeScreen() {
                         </View>
 
                         <View className="flex-row justify-between items-center">
-                          <View className="flex-row gap-2 items-center">
-                            <Heart size={24} color={primary} />
+                          <Pressable
+                            className="flex-row gap-2 items-center"
+                            onPress={() => {
+                              const isLiked = !!liked[p.id];
+                              setLiked({ ...liked, [p.id]: !isLiked });
+                              setPrayers(prayers.map((pr) =>
+                                pr.id === p.id
+                                  ? { ...pr, likes: pr.likes + (isLiked ? -1 : 1) }
+                                  : pr
+                              ));
+                            }}
+                          >
+                            <Heart
+                              size={24}
+                              color={primary}
+                              fill={liked[p.id] ? primary : "none"}
+                            />
                             <View className="flex-row gap-1 items-center">
                               <Text className="text-base text-primary font-semibold">
                                 Aamiin
@@ -461,7 +479,7 @@ export default function HomeScreen() {
                                 ({p.likes})
                               </Text>
                             </View>
-                          </View>
+                          </Pressable>
 
                           <Share2 size={18} color={primary} />
                         </View>
