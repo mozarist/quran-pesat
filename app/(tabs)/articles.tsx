@@ -1,92 +1,225 @@
 import { useTailwindColor } from "@/hooks/use-tailwind-color";
-import FontAwesome6 from "@expo/vector-icons/build/FontAwesome6";
-import Ionicons from "@expo/vector-icons/build/Ionicons";
-import { LinearGradient } from 'expo-linear-gradient';
-import React from "react";
-import { Pressable, Text, TextInput, View } from "react-native";
+import { Newspaper, PencilLine, SquarePen, User } from "lucide-react-native";
+import React, { useEffect, useMemo, useState } from "react";
+import {
+  ActivityIndicator,
+  FlatList,
+  Image,
+  Linking,
+  Pressable,
+  ScrollView,
+  Text,
+  View,
+} from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 export default function Articles() {
   const primary = useTailwindColor("primary");
-  const primaryForeground = useTailwindColor("primaryForeground");
-  const accentBlue = useTailwindColor("accentBlue");
+  const primaryMuted = useTailwindColor("primary-muted");
+  const muted = useTailwindColor("muted");
+
+  const [articles, setArticles] = useState<any[]>([]);
+  const [loading, setLoading] = useState<boolean>(true);
+  const [query, setQuery] = useState<string>("");
+  const [selectedCategory, setSelectedCategory] = useState<string>("Semua");
+  const [categories, setCategories] = useState<string[]>(["Semua"]);
+
+  useEffect(() => {
+    let mounted = true;
+    async function fetchArticles() {
+      try {
+        setLoading(true);
+        const res = await fetch(
+          "https://api.rss2json.com/v1/api.json?rss_url=https://republika.co.id/rss/khazanah",
+        );
+        const json = await res.json();
+        const list = Array.isArray(json)
+          ? json
+          : (json.items ?? json.data ?? []);
+        if (mounted) {
+          setArticles(list);
+
+          const setCats = new Set<string>();
+          list.forEach((it: any) => {
+            const cats = it.categories ?? [];
+            if (Array.isArray(cats)) {
+              cats.forEach((c: string) => {
+                if (c && c.trim()) setCats.add(c.trim());
+              });
+            } else if (typeof cats === "string" && cats.trim()) {
+              setCats.add(cats.trim());
+            }
+          });
+          setCategories(["Semua", ...Array.from(setCats)]);
+        }
+      } catch (e) {
+        console.warn("Failed to fetch articles", e);
+      } finally {
+        if (mounted) setLoading(false);
+      }
+    }
+
+    fetchArticles();
+    return () => {
+      mounted = false;
+    };
+  }, []);
+
+  const filtered = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return articles.filter((it) => {
+      const title = (it.title || "").toLowerCase();
+      const matchesQuery = q === "" || title.includes(q);
+      if (!matchesQuery) return false;
+
+      if (!selectedCategory || selectedCategory === "Semua") return true;
+      const cats = it.categories ?? [];
+      if (Array.isArray(cats)) return cats.includes(selectedCategory);
+      if (typeof cats === "string") return cats === selectedCategory;
+      return false;
+    });
+  }, [articles, query, selectedCategory]);
+
+  function stripHtml(html: string) {
+    return html.replace(/<[^>]+>/g, "");
+  }
 
   return (
-    <SafeAreaView edges={["top"]} className="flex-1 bg-primary gap-4">
-      <View className="gap-4 px-4 py-2 pb-6">
-        <View className="flex-row justify-between items-center">
-          <View className="absolute flex-row items-center gap-1">
-            <Ionicons name="shield-checkmark" size={20} color={primaryForeground} />
-            <Text className="w-24 text-sm/4 text-primary-foreground font-semibold uppercase">
-              Dana Protection
+    <SafeAreaView edges={["top"]} className="flex-1 bg-background">
+      <View className="gap-2 p-4 border-b border-border">
+        <View className="gap-2">
+          <View className="flex-row gap-3 items-center">
+            <Newspaper size={26} color={primary} />
+            <Text className="text-foreground text-2xl font-semibold">
+              Artikel Islami
             </Text>
           </View>
-
-          <View>
-            <Text className="text-3xl font-bold text-primary/0">
-              R
-            </Text>
-          </View>
-
-          <Text className="text-primary-foreground text-2xl font-medium">
-            Dompet
+          <Text className="text-muted text-sm">
+            Berita dan artikel islami setiap hari
           </Text>
-
-          <View className="justify-center items-center w-6 bg-primary-foreground aspect-square rounded-full">
-            <FontAwesome6 name="plus" size={16} color={primary} />
-          </View>
         </View>
-      </View>
-      <View className="flex-1 bg-background gap-4 rounded-t-2xl">
-        <View className="relative -top-10 gap-6 p-4">
-          <TextInput
-            className="bg-background border border-border rounded-md p-2 h-12"
-            placeholder="Lagi cari apa di Dompet?"
-          />
 
-          <View className="gap-2">
-            <View className="flex-row justify-between items-center">
-              <Text className="text-muted text-sm font-medium uppercase">
-                Metode Pembayaran
-              </Text>
-              <Text className="text-muted text-sm uppercase">
-                Belum ada kartu*
-              </Text>
-            </View>
-
-            <LinearGradient colors={[primary, accentBlue]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} className="bg-primary w-full p-4 border border-border rounded-xl overflow-hidden">
-              <View className="justify-center items-center bg-primary-foreground w-14 aspect-square rounded-full">
-                <Ionicons name="wallet" size={36} color={primary} />
-              </View>
-            </LinearGradient>
-
-            <View className="relative -top-8 bg-card w-full p-4 pb-16 gap-2 border border-border rounded-xl overflow-hidden">
-              <View className="flex-row justify-between items-center">
-                <Text className="text-muted text-xl font-medium">
-                  Simpan kartu bank!
+        <ScrollView
+          horizontal
+          showsHorizontalScrollIndicator={false}
+          className="pt-2"
+        >
+          {categories.map((cat) => {
+            const active = cat === selectedCategory;
+            return (
+              <Pressable
+                key={cat}
+                onPress={() => setSelectedCategory(cat)}
+                className={`mr-3 px-4 py-2 rounded-full border ${
+                  active
+                    ? "border-primary bg-primary-muted/10"
+                    : "border-border"
+                }`}
+              >
+                <Text
+                  className={`text-sm font-medium capitalize ${
+                    active ? "text-primary" : "text-muted"
+                  }`}
+                >
+                  {cat}
                 </Text>
+              </Pressable>
+            );
+          })}
+        </ScrollView>
+      </View>
+      <View className="flex-1 bg-background">
+        {loading ? (
+          <View className="flex-1 justify-center items-center">
+            <ActivityIndicator size="large" color={primary} />
+          </View>
+        ) : (
+          <FlatList
+            data={filtered}
+            keyExtractor={(item) =>
+              String(item.guid ?? item.link ?? item.title)
+            }
+            contentContainerStyle={{ paddingBottom: 32 }}
+            renderItem={({ item }) => {
+              // robust image detection: try several possible fields
+              const imageUrl =
+                item.thumbnail ||
+                (item.enclosure &&
+                  (item.enclosure.link || item.enclosure.url)) ||
+                item.image ||
+                (item.media && item.media.content && item.media.content.url) ||
+                item["media:content"]?.url ||
+                null;
 
-                <Pressable className="flex-row gap-1 bg-transparent rounded-full justify-center items-center px-3 py-1 border border-border">
-                  <FontAwesome6 name="plus" size={12} color={primary} />
-                  <Text className="text-primary font-medium">Tambah</Text>
+              const author =
+                item.author ||
+                item.creator ||
+                item["dc:creator"] ||
+                item.feed?.author ||
+                "";
+
+              return (
+                <Pressable
+                  onPress={() => {
+                    if (item.link) Linking.openURL(item.link).catch(() => {});
+                  }}
+                >
+                  <View className="bg-primary-foreground p-4 gap-3 border-b border-border">
+                    {imageUrl ? (
+                      <Image
+                        source={{ uri: imageUrl }}
+                        resizeMode="cover"
+                        className="w-full h-40 rounded-lg"
+                      />
+                    ) : (
+                      <View className="w-full h-40 rounded-lg bg-primary-muted" />
+                    )}
+
+                    <View className="flex-1 gap-1">
+                      <View className="flex-row justify-between items-center">
+                        <Text className="text-xs text-muted font-medium">
+                          {item.pubDate
+                            ? new Date(item.pubDate).toLocaleString()
+                            : ""}
+                        </Text>
+                        {item.categories && item.categories.length > 0 ? (
+                          <Text className="text-sm text-primary font-medium">
+                            {Array.isArray(item.categories)
+                              ? item.categories.join(", ")
+                              : item.categories}
+                          </Text>
+                        ) : null}
+                      </View>
+
+                      <View className="gap-3">
+                        <View>
+                          <Text className="text-base text-foreground font-semibold">
+                            {item.title}
+                          </Text>
+                          <Text className="text-sm text-muted">
+                            {stripHtml(item.description || "").slice(0, 120)}
+                            {item.description && item.description.length > 120
+                              ? "..."
+                              : ""}
+                          </Text>
+                        </View>
+
+                        {author ? (
+                          <View className="flex-row gap-1 items-center">
+                            <SquarePen size={12} color={primary} />
+                            <Text className="text-xs text-primary font-semibold">
+                              {author}
+                            </Text>
+                          </View>
+                        ) : null}
+                      </View>
+                    </View>
+                  </View>
                 </Pressable>
-              </View>
-
-              <Text className="text-sm text-muted">
-                Transaksi bebas ribet dengan berbagai pilihan pembayaran.
-              </Text>
-            </View>
-
-          </View>
-        </View>
-        <View style={{ top: -120 }} className="relative justify-center items-center bg-background p -2 border-t border-border">
-          <View
-            className="w-full py-2 border-t border-border" style={{ borderStyle: "dashed" }}>
-            <Text className="text-lg text-muted text-center font-medium uppercase">
-              Wallet
-            </Text>
-          </View>
-        </View>
+              );
+            }}
+          />
+        )}
       </View>
     </SafeAreaView>
   );

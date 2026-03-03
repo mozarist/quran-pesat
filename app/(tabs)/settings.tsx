@@ -1,236 +1,276 @@
-import { View, Text, ScrollView, Image } from "react-native";
+import { View, Text, ScrollView } from "react-native";
 import React from "react";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useTailwindColor } from "@/hooks/use-tailwind-color";
 import Card from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import Ionicons from "@expo/vector-icons/Ionicons";
-import MaterialIcons from "@expo/vector-icons/MaterialIcons";
-import MaterialCommunityIcons from "@expo/vector-icons/MaterialCommunityIcons";
+import { ALargeSmall, Bell, ChevronRight, CircleQuestionMark, HeartHandshake, Info, LogIn, Mail, Moon, Share2, Shield, Star, User } from "lucide-react-native";
 
 export default function Settings() {
   const primary = useTailwindColor("primary");
-  const accentOrange = useTailwindColor("accentOrange");
-  const accentGreen = useTailwindColor("accentGreen");
+  const primaryForeground = useTailwindColor("primary-foreground");
 
   return (
-    <View className="bg-background flex-1">
-      {/* header */}
-      {/* profile */}
-      <SafeAreaView edges={["top"]} className="bg-primary">
-        <View className="p-4 w-full bg-primary flex-row gap-2 items-center"></View>
-      </SafeAreaView>
-      <ScrollView>
-        <View className="bg-primary pb-12">
-          <View className="flex-row gap-4 px-4">
-            <View className="justify-center items-center bg-accent-red w-20 h-20 rounded-full border-2 border-primary-foreground">
-              <Text className="text-primary-foreground text-4xl font-medium">
-                A
-              </Text>
-            </View>
-            <View className="gap-3">
-              <View>
-                <Text className="text-primary-foreground text-xl font-medium">
-                  Azzam Mozarist
-                </Text>
-                <Text className="text-primary-foreground text-md">
-                  0812•••••890
-                </Text>
-              </View>
-              <View className="flex-row gap-1 items-center justify-center px-2 py-1 rounded-full border border-primary-foreground">
-                <MaterialIcons name="qr-code-scanner" size={16} color="white" />
-                <Text className="text-primary-foreground text-sm uppercase">
-                  Tunjukkan QR saya
-                </Text>
-              </View>
-            </View>
-          </View>
+    <ScrollView className="flex-1 gap-2">
+      <SafeAreaView className="bg-background flex-1">
+        {/* header */}
+        <View className="p-4 border-b border-border">
+          <Text className="text-2xl text-foreground font-bold">Pengaturan</Text>
         </View>
 
         {/* main content */}
-        <View className="-top-5 w-full flex-1 gap-4 px-4">
-          <Button variant="secondary">
-            <Text className="uppercase">Verifikasi akun anda</Text>
-          </Button>
-
+        <View className="p-4 gap-4">
           <Card>
-            <View className="flex-row justify-between gap-3">
-              <View className="flex-1 w-full border-r border-border">
-                <View className="flex-row gap-3">
-                  <View className="p-2 bg-accent-green/15 rounded-full">
-                    <MaterialIcons
-                      name="arrow-upward"
-                      size={24}
-                      color={accentGreen}
-                    />
-                  </View>
-                  <View>
-                    <Text className="text-sm text-muted">Uang Masuk</Text>
-                    <Text className="text-md text-foreground font-medium">
-                      Rp 200.000
-                    </Text>
-                  </View>
+            <View className="flex-row justify-between items-center">
+              <View className="flex-row gap-4 items-center">
+                <View className="justify-center items-center w-14 aspect-square bg-primary-muted rounded-full">
+                  <User size={26} color={primary} />
                 </View>
-              </View>
-              <View className="flex-1 w-full">
-                <View className="flex-row gap-3">
-                  <View className="p-2 bg-accent-orange/15 rounded-full">
-                    <MaterialIcons
-                      name="arrow-downward"
-                      size={24}
-                      color={accentOrange}
-                    />
-                  </View>
-                  <View>
-                    <Text className="text-sm text-muted">Uang Keluar</Text>
-                    <Text className="text-md text-foreground font-medium">
-                      Rp 100.000
-                    </Text>
-                  </View>
-                </View>
-              </View>
-            </View>
 
-            <View className="flex-row flex-wrap py-2 border-t border-border">
-              <View className="w-1/2 items-center mb-2">
-                <View className="w-12 h-12 rounded-lg justify-center items-center bg-primary-foreground/10 mb-0">
-                  <View className="bg-primary p-1.5 rounded-full">
-                    <Ionicons name="wallet" size={20} color="white" />
-                  </View>
-                </View>
-                <View className="gap-1">
-                  <Text
-                    className="text-center text-sm text-foreground font-medium"
-                    numberOfLines={2}
-                  >
-                    Saldo
+                <View>
+                  <Text className="text-lg text-foreground font-semibold">
+                    Masuk ke Akun
                   </Text>
-                  <Text
-                  className="text-center text-sm text-primary"
-                  numberOfLines={2}
-                >
-                  Rp 100.000
-                </Text>
+                  <Text className="text-xs text-muted">
+                    Sinkronisasi bookmark & progress
+                  </Text>
                 </View>
               </View>
 
-              <View className="w-1/2 items-center mb-2">
-                <View className="w-12 h-12 rounded-lg justify-center items-center bg-primary-foreground/10 mb-0">
-                  <Image
-                    source={require("@/assets/ui/goals.png")}
-                    className="w-8 h-8"
-                    resizeMode="contain"
-                  />
-                </View>
-                <View className="gap-1">
-                  <Text
-                    className="text-center text-sm text-foreground font-medium"
-                    numberOfLines={2}
-                  >
-                    DANA Goals
+              <Button size="sm">
+                <View className="flex-row gap-2 items-center">
+                  <LogIn size={16} color={primaryForeground} />
+                  <Text className="text-sm text-primary-foreground font-medium">
+                    Masuk
                   </Text>
-                  <Text
-                  className="text-center text-sm text-primary"
-                  numberOfLines={2}
-                >
-                  Buat Impian!
-                </Text>
                 </View>
-              </View>
-
-              <View className="w-1/2 items-center mb-2">
-                <View className="w-12 h-12 rounded-lg justify-center items-center bg-primary-foreground/10 mb-0">
-                  <MaterialIcons name="credit-card" size={32} color={primary} />
-                </View>
-                <View className="gap-1">
-                  <Text
-                    className="text-center text-sm text-foreground font-medium"
-                    numberOfLines={2}
-                  >
-                    Kartu Tersimpan
-                  </Text>
-                  <Text
-                  className="text-center text-sm text-primary"
-                  numberOfLines={2}
-                >
-                  Kartu-mu
-                </Text>
-                </View>
-              </View>
-
-              <View className="w-1/2 items-center mb-2">
-                <View className="w-12 h-12 rounded-lg justify-center items-center bg-primary-foreground/10 mb-0">
-                  <MaterialCommunityIcons
-                    name="gold"
-                    size={32}
-                    color={accentOrange}
-                  />
-                </View>
-                <View className="gap-1">
-                  <Text
-                    className="text-center text-sm text-foreground font-medium"
-                    numberOfLines={2}
-                  >
-                    Emas
-                  </Text>
-                  <Text
-                  className="text-center text-sm text-primary"
-                  numberOfLines={2}
-                >
-                  Mulai Inves Yuk
-                </Text>
-                </View>
-              </View>
+              </Button>
             </View>
           </Card>
 
-          <Card>
-            <View className="flex-row justify-between pb-3 border-b border-border">
-              <View className="flex-row items-center gap-4">
-                <Ionicons name="receipt-sharp" size={28} color={accentOrange} />
-                <Text className="text-foreground text-lg">
-                  My Bills
-                </Text>
-              </View>
-            </View>
+          <View className="gap-2">
+            <Text className="text-sm text-muted font-medium uppercase">
+              Notifikasi
+            </Text>
+            <Card>
+              <View className="flex-row justify-between items-center">
+                <View className="flex-row gap-4 items-center">
+                  <View className="justify-center items-center w-10 aspect-square bg-primary-muted rounded-full">
+                    <Bell size={20} color={primary} />
+                  </View>
 
-            <View className="flex-row justify-between pb-3 border-b border-border">
-              <View className="flex-row items-center gap-4">
-                <MaterialIcons name="discount" size={28} color={accentOrange} />
-                <Text className="text-foreground text-lg">
-                  Voucher Promo
-                </Text>
-              </View>
-            </View>
+                  <View>
+                    <Text className="text-lg text-foreground font-semibold capitalize">
+                      Pengaturan notifikasi
+                    </Text>
+                    <Text className="text-xs text-muted">
+                      Waktu shalat, ayat harian
+                    </Text>
+                  </View>
+                </View>
 
-            <View className="flex-row justify-between pb-3 border-b border-border">
-              <View className="flex-row items-center gap-4">
-                <Ionicons name="settings-sharp" size={28} color={primary} />
-                <Text className="text-foreground text-lg">
-                  Pengaturan
-                </Text>
+                <ChevronRight size={20} color={primary} />
               </View>
-            </View>
+            </Card>
+          </View>
 
-            <View className="flex-row justify-between">
-              <View className="flex-row items-center gap-4">
-                <Ionicons name="information-circle" size={28} color={accentGreen} />
-                <Text className="text-foreground text-lg">
-                  Info Umum
-                </Text>
+          <View className="gap-2">
+            <Text className="text-sm text-muted font-medium uppercase">
+              Tampilan
+            </Text>
+            <Card>
+              <View className="flex-row justify-between items-center">
+                <View className="flex-row gap-4 items-center">
+                  <View className="justify-center items-center w-10 aspect-square bg-primary-muted rounded-full">
+                    <Moon size={20} color={primary} />
+                  </View>
+
+                  <View>
+                    <Text className="text-lg text-foreground font-semibold capitalize">
+                      Mode gelap
+                    </Text>
+                    <Text className="text-xs text-muted">
+                      tampilan lebih nyaman di malam hari
+                    </Text>
+                  </View>
+                </View>
+
+                <ChevronRight size={20} color={primary} />
               </View>
-            </View>
-          </Card>
+
+              <View className="flex-row justify-between items-center">
+                <View className="flex-row gap-4 items-center">
+                  <View className="justify-center items-center w-10 aspect-square bg-primary-muted rounded-full">
+                    <ALargeSmall size={20} color={primary} />
+                  </View>
+
+                  <View>
+                    <Text className="text-lg text-foreground font-semibold capitalize">
+                      Ukuran font Arab
+                    </Text>
+                    <Text className="text-xs text-muted">
+                      Sedang
+                    </Text>
+                  </View>
+                </View>
+
+                <ChevronRight size={20} color={primary} />
+              </View>
+            </Card>
+          </View>
+
+          <View className="gap-2">
+            <Text className="text-sm text-muted font-medium uppercase">
+              Dukungan
+            </Text>
+            <Card>
+              <View className="flex-row justify-between items-center">
+                <View className="flex-row gap-4 items-center">
+                  <View className="justify-center items-center w-10 aspect-square bg-primary-muted rounded-full">
+                    <HeartHandshake size={20} color={primary} />
+                  </View>
+
+                  <View>
+                    <Text className="text-lg text-foreground font-semibold capitalize">
+                      Dukung developer
+                    </Text>
+                    <Text className="text-xs text-muted">
+                      Kontribusi untuk biaya maintenance & fitur baru
+                    </Text>
+                  </View>
+                </View>
+
+                <ChevronRight size={20} color={primary} />
+              </View>
+
+              <View className="flex-row justify-between items-center">
+                <View className="flex-row gap-4 items-center">
+                  <View className="justify-center items-center w-10 aspect-square bg-primary-muted rounded-full">
+                    <Star size={20} color={primary} />
+                  </View>
+
+                  <View>
+                    <Text className="text-lg text-foreground font-semibold capitalize">
+                      Beri rating
+                    </Text>
+                    <Text className="text-xs text-muted">
+                      Bantu kami dengan memberikan rating
+                    </Text>
+                  </View>
+                </View>
+
+                <ChevronRight size={20} color={primary} />
+              </View>
+
+              <View className="flex-row justify-between items-center">
+                <View className="flex-row gap-4 items-center">
+                  <View className="justify-center items-center w-10 aspect-square bg-primary-muted rounded-full">
+                    <Share2 size={20} color={primary} />
+                  </View>
+
+                  <View>
+                    <Text className="text-lg text-foreground font-semibold capitalize">
+                      Bagikan aplikasi
+                    </Text>
+                    <Text className="text-xs text-muted">
+                      Ajak teman untuk menggunakan Qur'an Pesat
+                    </Text>
+                  </View>
+                </View>
+
+                <ChevronRight size={20} color={primary} />
+              </View>
+
+              <View className="flex-row justify-between items-center">
+                <View className="flex-row gap-4 items-center">
+                  <View className="justify-center items-center w-10 aspect-square bg-primary-muted rounded-full">
+                    <Mail size={20} color={primary} />
+                  </View>
+
+                  <View>
+                    <Text className="text-lg text-foreground font-semibold capitalize">
+                      Kirim feedback
+                    </Text>
+                    <Text className="text-xs text-muted">
+                      Sampaikan kritik & saran
+                    </Text>
+                  </View>
+                </View>
+
+                <ChevronRight size={20} color={primary} />
+              </View>
+            </Card>
+          </View>
+
+          <View className="gap-2">
+            <Text className="text-sm text-muted font-medium uppercase">
+              Tentang
+            </Text>
+            <Card>
+              <View className="flex-row justify-between items-center">
+                <View className="flex-row gap-4 items-center">
+                  <View className="justify-center items-center w-10 aspect-square bg-primary-muted rounded-full">
+                    <Info size={20} color={primary} />
+                  </View>
+
+                  <View>
+                    <Text className="text-lg text-foreground font-semibold capitalize">
+                      Tentang aplikasi
+                    </Text>
+                    <Text className="text-xs text-muted">
+                      Versi 1.0.0
+                    </Text>
+                  </View>
+                </View>
+
+                <ChevronRight size={20} color={primary} />
+              </View>
+
+              <View className="flex-row justify-between items-center">
+                <View className="flex-row gap-4 items-center">
+                  <View className="justify-center items-center w-10 aspect-square bg-primary-muted rounded-full">
+                    <Shield size={20} color={primary} />
+                  </View>
+
+                  <View>
+                    <Text className="text-lg text-foreground font-semibold capitalize">
+                      Kebijakan privasi
+                    </Text>
+                  </View>
+                </View>
+
+                <ChevronRight size={20} color={primary} />
+              </View>
+
+              <View className="flex-row justify-between items-center">
+                <View className="flex-row gap-4 items-center">
+                  <View className="justify-center items-center w-10 aspect-square bg-primary-muted rounded-full">
+                    <CircleQuestionMark size={20} color={primary} />
+                  </View>
+
+                  <View>
+                    <Text className="text-lg text-foreground font-semibold capitalize">
+                      Bantuan & FAQ
+                    </Text>
+                  </View>
+                </View>
+
+                <ChevronRight size={20} color={primary} />
+              </View>
+            </Card>
+          </View>
+
+          {/* footer */}
+          <View className="pt-8 justify-center items-center">
+            <Text className="text-sm text-muted font-medium">
+              Qur'an Pesat v1.0.0
+            </Text>
+            <Text className="text-xs text-muted">
+              Dibuat dengan ❤️ oleh Mozarist
+            </Text>
+          </View>
         </View>
-
-        {/* disclaimer */}
-        <SafeAreaView edges={["bottom"]} className="px-4 py-6 justify-self-end">
-          <Text className="text-center text-muted text-sm">
-            Project by{" "}
-            <Text className="text-primary font-medium">Mozarist</Text>
-          </Text>
-        </SafeAreaView>
-      </ScrollView>
-    </View>
+      </SafeAreaView>
+    </ScrollView>
   );
 }
